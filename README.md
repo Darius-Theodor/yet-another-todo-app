@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Frontend läuft dann auf: http://localhost:5173 (oder 5174 wenn 5173 belegt ist)
+Frontend läuft dann auf: http://localhost:5173 
 
 ## Testen
 

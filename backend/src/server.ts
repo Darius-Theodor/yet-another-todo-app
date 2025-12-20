@@ -8,14 +8,20 @@ const PORT = 3001;
 app.use(cors());
 app.use(express.json());
 
-// Root-Route
-app.get('/', (req, res) => {
-  res.send('Backend is running! Try <a href="/api/hello">/api/hello</a>');
+app.get('/api/greet', (req, res) => {
+  const test = { message: 'Hier ist die Zeit', timeStamp: Date.now() };
+  res.status(200).json(test);
 });
 
-// Test-Route
-app.get('/api/hello', (req, res) => {
-  res.json({ message: 'Hello from Backend!' });
+app.get('/', (_req, res) => {
+  res.status(200).json({ message: 'Backend läuft', routes: ['/api/greet'] });
+  res.send('Einfacher Text');
+  res.send('<h1>HTML</h1>');
+});
+
+app.get('/users/:userId', (req, res) => {
+  const id = req.params.userId;
+  res.json({ userId: id });
 });
 
 app.listen(PORT, () => {

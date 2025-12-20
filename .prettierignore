@@ -1,0 +1,15 @@
+node_modules
+dist
+build
+.turbo
+.cache
+.output
+.vite
+coverage
+.next
+.parcel-cache
+.pnpm-store
+.pnp.*
+.DS_Store
+.env
+*.log

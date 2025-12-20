@@ -1,9 +1,10 @@
 import { Task } from '../types/types';
+import { randomUUID } from 'crypto';
 
-// Mockup Datenbank
+// Mock-Daten
 export let tasks: Task[] = [
   {
-    id: '1',
+    id: randomUUID().split('-')[0],
     title: 'Backend Setup',
     description: 'Express Server mit TypeScript',
     status: 'done',
@@ -11,7 +12,7 @@ export let tasks: Task[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: '2',
+    id: randomUUID().split('-')[0],
     title: 'Frontend Setup',
     description: 'React mit Vite',
     status: 'inprogress',
@@ -19,7 +20,7 @@ export let tasks: Task[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: '3',
+    id: randomUUID().split('-')[0],
     title: 'API Integration',
     description: 'Frontend mit Backend verbinden',
     status: 'todo',
@@ -28,7 +29,6 @@ export let tasks: Task[] = [
   },
 ];
 
-// Helper: Nächste ID generieren
 export const generateId = (): string => {
-  return Date.now().toString();
+  return randomUUID().split('-')[0];
 };

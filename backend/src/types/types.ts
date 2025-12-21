@@ -13,6 +13,6 @@ export type CreateTaskDTO = Omit<Task, 'id' | 'createdAt' | 'updatedAt'> & {
   status?: TaskStatus;
 };
 
-export interface UpdateTaskDTO {
+export type UpdateTaskDTO = {
   status: TaskStatus;
-}
+};

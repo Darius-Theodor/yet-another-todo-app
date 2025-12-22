@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTasks } from '../hooks/useTasks';
 import type { TaskStatus } from '../types';
 import { TaskColumn } from './TaskColumn';

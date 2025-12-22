@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { type Task, type TaskStatus } from '../types';
+import { useState } from 'react';
+import { useTasks } from '../hooks/useTasks';
+import type { TaskStatus } from '../types';
 import { TaskColumn } from './TaskColumn';
 
 function TaskSkeleton() {
@@ -13,66 +14,26 @@ function TaskSkeleton() {
 }
 
 export function TaskBoard() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const { tasks, isLoading, error, changeStatus, removeTask } = useTasks();
 
-  useEffect(() => {
-    loadTasks();
-  }, []);
-
-  const loadTasks = async () => {
+  const handleStatusChange = async (id: string, newStatus: TaskStatus) => {
     try {
-      setIsLoading(true);
-      setError(null);
-
-      await new Promise(resolve => setTimeout(resolve, 200));
-
-      const dummyTasks: Task[] = [
-        {
-          id: '1',
-          title: 'React lernen',
-          description: 'useState und useEffect verstehen',
-          status: 'inprogress',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        },
-        {
-          id: '2',
-          title: 'TypeScript üben',
-          description: 'Interfaces und Types',
-          status: 'todo',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        },
-        {
-          id: '3',
-          title: 'Tailwind CSS',
-          description: 'Utility Classes meistern',
-          status: 'done',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        },
-      ];
-
-      setTasks(dummyTasks);
+      await changeStatus(id, newStatus);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load tasks');
-    } finally {
-      setIsLoading(false);
+      console.error('Failed to update status:', err);
     }
   };
 
-  const handleStatusChange = (id: string, newStatus: TaskStatus) => {
-    setTasks(prevTasks =>
-      prevTasks.map(task =>
-        task.id === id ? { ...task, status: newStatus, updatedAt: new Date().toISOString() } : task
-      )
-    );
-  };
+  const handleDelete = async (id: string) => {
+    if (!window.confirm('Task wirklich löschen?')) {
+      return;
+    }
 
-  const handleDelete = (id: string) => {
-    setTasks(prevTasks => prevTasks.filter(task => task.id !== id));
+    try {
+      await removeTask(id);
+    } catch (err) {
+      console.error('Failed to delete task:', err);
+    }
   };
 
   if (isLoading) {
@@ -94,13 +55,13 @@ export function TaskBoard() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <h3 className="text-red-800 font-semibold mb-2">Fehler beim Laden</h3>
+          <h3 className="text-red-800 font-semibold mb-2">⚠️ Fehler beim Laden</h3>
           <p className="text-red-600 text-sm mb-3">{error}</p>
           <button
-            onClick={loadTasks}
-            className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
           >
-            Erneut versuchen
+            Seite neu laden
           </button>
         </div>
       </div>

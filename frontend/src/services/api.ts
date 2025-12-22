@@ -15,6 +15,11 @@ async function handleResponse<T>(response: Response): Promise<T> {
     throw new Error(error.message || `HTTP Error ${response.status}`);
   }
 
+  // Bei 204 No Content (z.B. nach Delete) kein JSON parsen
+  if (response.status === 204) {
+    return {} as T;
+  }
+
   // Erfolgreiche Response als JSON parsen
   return response.json();
 }
